@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Web Browser</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #url { width: 70%; padding: 10px; }
+        button { padding: 10px; }
+        #content { margin-top: 20px; border: 1px solid #ccc; padding: 10px; min-height: 400px; }
+    </style>
+</head>
+<body>
+    <h1>Mini Web Browser</h1>
+    <input type="url" id="url" placeholder="Enter URL" value="https://example.com">
+    <button onclick="loadPage()">Load</button>
+    <div id="content"></div>
+
+    <script>
+        function loadPage() {
+            const url = document.getElementById('url').value;
+            if (!url) return;
+            fetch('/proxy?url=' + encodeURIComponent(url))
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('content').innerHTML = html;
+                })
+                .catch(err => {
+                    document.getElementById('content').innerHTML = 'Error loading page';
+                });
+        }
+    </script>
+</body>
+</html>
