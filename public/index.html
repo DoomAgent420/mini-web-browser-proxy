@@ -5,21 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Web Browser</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        #url { width: 70%; padding: 10px; }
-        button { padding: 10px; }
-        #content { margin-top: 20px; border: 1px solid #ccc; padding: 10px; min-height: 400px; }
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        #url, #search { width: calc(100% - 100px); padding: 10px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #content { margin-top: 20px; border: 1px solid #ccc; padding: 10px; min-height: 400px; background: #fafafa; border-radius: 4px; }
+        @media (max-width: 600px) { #url, #search { width: calc(100% - 80px); } button { width: 100%; margin-top: 10px; } }
     </style>
 </head>
 <body>
-    <h1>Mini Web Browser</h1>
-    <input type="url" id="url" placeholder="Enter URL" value="https://example.com">
-    <button onclick="loadPage()">Load</button>
-    <div id="content"></div>
+    <div class="container">
+        <h1>Mini Web Browser</h1>
+        <input type="text" id="search" placeholder="Search the web">
+        <button onclick="search()">Search</button>
+        <br><br>
+        <input type="url" id="url" placeholder="Or enter URL" value="https://example.com">
+        <button onclick="loadPage()">Load</button>
+        <div id="content"></div>
+    </div>
 
     <script>
-        function loadPage() {
-            const url = document.getElementById('url').value;
+        function loadPage(url) {
+            if (!url) {
+                url = document.getElementById('url').value;
+            }
             if (!url) return;
             fetch('/proxy?url=' + encodeURIComponent(url))
                 .then(response => response.text())
@@ -30,6 +40,19 @@
                     document.getElementById('content').innerHTML = 'Error loading page';
                 });
         }
-    </script>
+
+        function search() {
+            const query = document.getElementById('search').value;
+            if (!query) return;
+            const searchUrl = 'https://www.duckduckgo.com/?q=' + encodeURIComponent(query);
+            document.getElementById('url').value = searchUrl;
+            loadPage(searchUrl);
+        }
+        document.getElementById('url').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loadPage();
+        });
+        document.getElementById('search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') search();
+        });
 </body>
 </html>

@@ -1,13 +1,15 @@
 # Mini Web Browser Proxy
 
-A server-mediated mini web browser delivered as a web application. It uses a Node.js HTTP server to fetch and process web content, providing a sandboxed, reader-first browsing experience.
+A server-mediated mini web browser that provides a sandboxed, reader-first browsing experience. Access public web content through a controlled interface without iframes or direct embedding.
 
 ## Features
 
-- Browser-like interface served from the domain
-- Server-side content fetching and processing
-- URL rewriting to avoid cross-origin issues
-- Content sanitization (scripts removed for safety)
+- **Server-Mediated Viewing**: Fetches and processes web content server-side to avoid browser restrictions.
+- **URL Rewriting**: Automatically rewrites links and resources to work through the proxy.
+- **Content Sanitization**: Removes scripts for safety.
+- **Integrated Search**: Search the web using DuckDuckGo.
+- **Responsive Design**: Works on desktop and mobile devices.
+- **Universal Access**: No installation required; runs in any modern browser.
 - Proxy for images, CSS, and other resources
 
 ## Installation
